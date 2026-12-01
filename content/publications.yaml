@@ -53,6 +53,20 @@
 
 # Preprints (arXiv)
 preprint:
+  - ref: U4
+    authors: "J. Zhao, Y. Wu, HG de Marina"
+    title: "Almost-Global Planar Formation Control on Any Connected Graph Without a Common Orientation"
+    venue: "Under review"
+    year: 2026
+    doi: https://doi.org/10.48550/arxiv.2611.27595
+    pdf: https://arxiv.org/pdf/2611.27595
+  - ref: U3
+    authors: "J. Chen, HG de Marina"
+    title: "Distributed Shaping of Robot Swarms Through Spatial Moments of Arbitrary Order"
+    venue: "Under review"
+    year: 2026
+    doi: https://doi.org/10.48550/arxiv.2611.19272
+    pdf: https://arxiv.org/pdf/2611.19272
   - ref: U2
     authors: "Y. Xu, E. Morella, HG de Marina"
     title: "Shifted Interaction Functions: A Unified Framework for Imperfect Actuation and Sensing in Consensus Networks"
