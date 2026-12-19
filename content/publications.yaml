@@ -53,6 +53,13 @@
 
 # Preprints (arXiv)
 preprint:
+  - ref: U5
+    authors: "J. Bautista, J. Zhao, N. Ryzhov Rando, HG de Marina"
+    title: "Planar Formation Control on Trees is Convex in Lifted Coordinates"
+    venue: "Under review"
+    year: 2026
+    doi: https://doi.org/10.48550/arxiv.2612.21932
+    pdf: https://arxiv.org/pdf/2612.21932
   - ref: U4
     authors: "J. Zhao, Y. Wu, HG de Marina"
     title: "Almost-Global Planar Formation Control on Any Connected Graph Without a Common Orientation"
