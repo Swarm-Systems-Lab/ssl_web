@@ -53,6 +53,13 @@
 
 # Preprints (arXiv)
 preprint:
+  - ref: U6
+    authors: "HG de Marina"
+    title: "A Geometric Theory of Inconsistent Measurements in Distributed Formation Control"
+    venue: "Under review"
+    year: 2026
+    doi: https://doi.org/10.48550/arxiv.2612.32482
+    pdf: https://arxiv.org/pdf/2612.32482
   - ref: U5
     authors: "J. Bautista, J. Zhao, N. Ryzhov Rando, HG de Marina"
     title: "Planar Formation Control on Trees is Convex in Lifted Coordinates"
