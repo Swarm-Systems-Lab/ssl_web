@@ -1,5 +1,5 @@
 ---
-title: "Aerosense: Spatial Awareness Avionics Network for Drone Swarms Aerosense"
+title: "Aerosense: Spatial Awareness Avionics Network for Drone Swarms"
 summary: "Aerosense delivers an avionics system purpose-built for distributed spatial awareness and clock synchronization without external infrastructure by integrating Ultra-Wideband (UWB) transceivers with custom protocols operating immediately above the physical layer."
 acronym: "aerosense"
 period: "2026 - 2027"

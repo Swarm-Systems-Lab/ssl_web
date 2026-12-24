@@ -18,8 +18,7 @@ photos:
 ```
 
 Pictures that belong to a news post, a research topic, or a person do **not**
-go here - they live next to that content, in `news/images/`, `research/images/`,
-and `team/photos/`.
+go here - they live next to that content, in the folder of its own entry.
 
 If a path is wrong, the build stops and tells you which file it could not find
 and what the closest match was.

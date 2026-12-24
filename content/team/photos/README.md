@@ -11,10 +11,9 @@ content/team/photos/
   02-field-day.jpg
 ```
 
-The caption under each picture comes from the file name, so name them the way
-you want them read: `field-day.jpg` becomes "Field day". A date in front,
-written `2026-05-12_`, is shown as the date instead of as words. Names a camera
-gave the file, like `IMG_4231.jpg`, get no caption rather than a nonsense one.
+The caption under each picture is written in [`media.yaml`](media.yaml), next to
+the pictures. A picture that is not in it has no caption: the file name is never
+shown.
 
 Files starting with `_` are skipped, so `_originals/` or `_raw-group-shot.jpg`
 is somewhere to keep the full-size version.

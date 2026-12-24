@@ -58,7 +58,7 @@ const settings = z
      * a poster that a crop would ruin.
      */
     zoom: z.number().min(0.1).max(4).optional(),
-    /** Overrides the caption worked out from the file name. */
+    /** The words under the picture. Without it there are none. */
     caption: z.string().optional(),
     /** Overrides the alt text, which otherwise follows the caption. */
     alt: z.string().optional(),

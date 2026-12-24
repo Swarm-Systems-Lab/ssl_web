@@ -241,7 +241,7 @@ const publication = z.object({
   authors: z.string(),
   title: z.string(),
   venue: z.string(),
-  /** Omit for preprints and anything not yet published. */
+  /** For a preprint, the year it was submitted. */
   year: z.number().optional(),
   note: z.string().optional(),
   /** Shown as a thumbnail in the list and full width on the paper's page. */

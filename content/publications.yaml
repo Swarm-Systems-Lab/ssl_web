@@ -18,7 +18,7 @@
 #     authors: "A. Author, B. Author, HG de Marina"
 #     title: "The title of the paper"
 #     venue: "IEEE Transactions on Automatic Control"
-#     year: 2026                   # leave out for something still in review
+#     year: 2026                   # for something in review, when it was submitted
 #     doi: 10.1109/TAC.2025.123456          # the record at the publisher
 #     pdf: https://arxiv.org/pdf/2410.15921 # an openly readable full text
 #     note: "Optional line shown in accent type, e.g. an award"
@@ -118,6 +118,7 @@ journal:
     title: "Leaderless Formation Motion over Minimal Periodic Directed Rings: A Structural Imbalance Approach"
     venue: "IEEE Transactions on Signal and Information Processing over Networks"
     year: 2026
+    doi: https://doi.org/10.1109/tsipn.2026.3748490
   - ref: J28
     authors: "Y. Xu"
     title: "Asymmetric Delay-Induced Translation in Displacement Formations"

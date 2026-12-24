@@ -5,7 +5,7 @@ Everything on the website is generated from this folder.
 | Folder / file      | What it is                          | Where it shows up      |
 | ------------------ | ----------------------------------- | ---------------------- |
 | `news/`            | one folder per post                 | its own page           |
-| `research/`        | one folder per topic                | its own page           |
+| `research/`        | one folder per funded project       | its own page           |
 | `team/`            | one folder per person, by category  | its own page           |
 | `projects/`        | one folder per project on the shelf | its own page           |
 | `fleet/`           | one folder per robot                | its own page           |
@@ -19,7 +19,9 @@ Everything on the website is generated from this folder.
 | `student-projects.yaml` | TFM / TFG offers               | Join us -> Student projects |
 | `images/`          | pictures used by the `.yaml` pages  | wherever they are used |
 | `awards.yaml`      | awards and grants                   | the awards page*       |
-| `media.yaml`       | YouTube videos and gallery settings | the media page         |
+| `press.yaml`       | newspapers, TV and radio about us   | the news page          |
+| `interactive/`     | explainers and playgrounds          | their paper's page     |
+| `media.yaml`       | settings of the media page          | the media page         |
 | `site.yaml`        | site title, tabs, footer links      | everywhere             |
 | `pages.yaml`       | the words on each page              | every page             |
 
@@ -393,9 +395,7 @@ card, a thumbnail, a banner. Where the picture is already shown whole, on a
 person's own page for instance, it is ignored rather than resizing it.
 
 `caption` is the line printed under the picture in a carousel or the gallery.
-Without one it is worked out from the file name, which is usually enough -
-`IROS-2025.jpg` reads as "IROS 2025" - and this is how you say something the
-file name cannot.
+Without one the picture has no caption: the file name is never shown.
 
 This means you do **not** need to keep a second, hand-cropped copy of a photo
 just to make it sit right in one place: keep the original and set `focus`.

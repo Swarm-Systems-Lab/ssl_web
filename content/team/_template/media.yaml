@@ -14,5 +14,5 @@
 #                              # on focus. Below 1 instead shows the picture
 #                              # whole, with the ground around it - for a plot
 #                              # or a poster that a crop would ruin.
-#   caption: Jane in the field # instead of the one worked out from the name
+#   caption: Jane in the field # without it the picture has none
 #   alt: What the picture shows

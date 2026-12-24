@@ -109,7 +109,7 @@ fromTheField:
 #
 # `href` is optional; check each one before publishing.
 affiliations:
-  - label: Unisersity of Granada (UGR)
+  - label: University of Granada (UGR)
     href: https://www.ugr.es
     logo: ugr/squared
   - label: European Research Council (ERC)

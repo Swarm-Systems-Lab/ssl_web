@@ -7,24 +7,24 @@ the site rebuilds and republishes itself within a couple of minutes.
 
 ## Adding content
 
-| I want to add…        | Do this                                                                                         |
-| --------------------- | ----------------------------------------------------------------------------------------------- |
-| a news post           | copy `_template/` in [`content/news/`](content/news)                                            |
-| a funded project      | copy `_template/` in [`content/research/`](content/research)                                    |
-| a person              | copy `_template/` in [`content/team/`](content/team) into `members/`, `visitors/`, or `alumni/` |
-| a robot               | copy `_template/` in [`content/fleet/`](content/fleet)                                          |
-| a photo, GIF, or clip | drop the file in [`content/media/`](content/media)                                              |
-| a paper               | add it at the top of [`content/publications.yaml`](content/publications.yaml)                   |
-| a paper's explainer or playground | see [`content/interactive/README.md`](content/interactive/README.md)                   |
-| an open position      | add it to [`content/positions.yaml`](content/positions.yaml)                                    |
-| a TFM/TFG project     | add it to [`content/student-projects.yaml`](content/student-projects.yaml)                      |
-| a cover for a page    | drop it in [`content/covers/`](content/covers), named after the page                            |
-| a logo for a link     | drop it in [`content/logos/`](content/logos), named after the link                              |
-| an affiliation logo   | list it in `site.yaml`, drop the file in [`content/logos/`](content/logos)                      |
-| an award              | add it to [`content/awards.yaml`](content/awards.yaml)                                          |
-| press or TV coverage  | add it to [`content/press.yaml`](content/press.yaml)                                            |
-| a crop or caption fix | add `media.yaml` next to the picture - see [`content/README.md`](content/README.md)             |
-| a YouTube video       | add it to [`content/media.yaml`](content/media.yaml)                                            |
+| I want to add…                    | Do this                                                                                         |
+| --------------------------------- | ----------------------------------------------------------------------------------------------- |
+| a news post                       | copy `_template/` in [`content/news/`](content/news)                                            |
+| a funded project                  | copy `_template/` in [`content/research/`](content/research)                                    |
+| a person                          | copy `_template/` in [`content/team/`](content/team) into `members/`, `visitors/`, or `alumni/` |
+| a robot                           | copy `_template/` in [`content/fleet/`](content/fleet)                                          |
+| a photo, GIF, or clip             | drop the file in [`content/media/`](content/media)                                              |
+| a paper                           | add it at the top of [`content/publications.yaml`](content/publications.yaml)                   |
+| a paper's explainer or playground | see [`content/interactive/README.md`](content/interactive/README.md)                            |
+| an open position                  | add it to [`content/positions.yaml`](content/positions.yaml)                                    |
+| a TFM/TFG project                 | add it to [`content/student-projects.yaml`](content/student-projects.yaml)                      |
+| a cover for a page                | drop it in [`content/covers/`](content/covers), named after the page                            |
+| a logo for a link                 | drop it in [`content/logos/`](content/logos), named after the link                              |
+| an affiliation logo               | list it in `site.yaml`, drop the file in [`content/logos/`](content/logos)                      |
+| an award                          | add it to [`content/awards.yaml`](content/awards.yaml)                                          |
+| press or TV coverage              | add it to [`content/press.yaml`](content/press.yaml)                                            |
+| a crop or caption fix             | add `media.yaml` next to the picture - see [`content/README.md`](content/README.md)             |
+| a YouTube video                   | list it in [`content/media/media.yaml`](content/media/media.yaml)                               |
 
 News posts, research topics, people, and papers each get their own page; for the
 first three the folder name becomes the address. Everything else appears on a
@@ -90,5 +90,6 @@ in [docs/developing.md](docs/developing.md#filling-in-dois-and-pdfs).
 Working on the code rather than the content? See [docs/developing.md](docs/developing.md).
 
 ## TODO list
+
 - [ ] NEWS: Entries should be longer, almost all the text should fit there.
 - [ ] NEWS: The image should be a carrousel containing all the images inside the new. When clicked, it will zoom in instead of redirecting to the new's page.

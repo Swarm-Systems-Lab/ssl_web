@@ -1,8 +1,8 @@
 # Developing
 
 Astro, static output, Tailwind v4, Bun as the package manager and runtime.
-Two small scripts ship, both progressive enhancements loaded only on the pages
-that use them: the carousel and the publications filter.
+The few scripts that ship are progressive enhancements, loaded only on the pages
+that use them.
 
 ## Layout
 
@@ -16,7 +16,7 @@ src/
   lib/images.ts     resolves picture paths written in YAML
   lib/inline-markdown.ts  links and emphasis inside YAML text
   lib/filenames.ts  file name -> date; the caption comes from the folder sheet
-  lib/folder-pictures.ts  pictures found next to a post or a person
+  lib/folder-media.ts  pictures found next to a post or a person
   lib/summary.ts    the fallback summary, derived from a post's own text
   lib/covers.ts     the picture at the top of a page, from content/covers/
   lib/logos.ts      marks for links and affiliations, by file name
@@ -464,12 +464,11 @@ runs, so nobody is shown controls that cannot work.
 
 ### Pictures next to content
 
-`lib/folder-pictures.ts` scans an entry's own folder and works out the header
+`lib/folder-media.ts` scans an entry's own folder and works out the header
 picture and the carousel. The rules, in order: `image:` wins if set, otherwise
 the first picture is promoted to header; `gallery:` replaces the folder scan
 when the order or the captions matter; and the header never repeats inside the
-carousel. Captions come from file names via `lib/filenames.ts`, which returns
-nothing for camera names like `IMG_4231.jpg` rather than inventing a caption.
+carousel. Captions come from the folder's `media.yaml` and nowhere else.
 
 The same helper gives a person their photo when they have not named one.
 

@@ -26,19 +26,19 @@ mistakes there and nowhere else.
 
 ### Where each thing lives
 
-| Adding                                                | Goes in                                                                        |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
-| a news post                                           | copy `content/news/_template/`                                                 |
-| a project                                             | copy `content/research/_template/`                                             |
-| a person                                              | copy `content/team/_template/` into `members/`, `visitors/` or `alumni/`       |
-| a robot                                               | copy `content/fleet/_template/`                                                |
-| a project - software, a tutorial, hardware            | copy `content/projects/_template/`                                             |
-| a photo or clip                                       | drop in `content/media/`, add a caption to `content/media/media.yaml`          |
-| a paper                                               | top of `content/publications.yaml`                                             |
+| Adding                                                | Goes in                                                                                                                 |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| a news post                                           | copy `content/news/_template/`                                                                                          |
+| a project                                             | copy `content/research/_template/`                                                                                      |
+| a person                                              | copy `content/team/_template/` into `members/`, `visitors/` or `alumni/`                                                |
+| a robot                                               | copy `content/fleet/_template/`                                                                                         |
+| a project - software, a tutorial, hardware            | copy `content/projects/_template/`                                                                                      |
+| a photo or clip                                       | drop in `content/media/`, add a caption to `content/media/media.yaml`                                                   |
+| a paper                                               | top of `content/publications.yaml`                                                                                      |
 | a paper's explainer or playground (HTML)              | `content/interactive/<folder>/` + `explainer:`/`playground:` in publications.yaml; read `content/interactive/README.md` |
-| an opening, a TFM/TFG offer, an award, press coverage | `content/positions.yaml`, `student-projects.yaml`, `awards.yaml`, `press.yaml` |
-| the words on any page                                 | `content/pages.yaml`                                                           |
-| tabs, footer, affiliations, front-page strip          | `content/site.yaml`                                                            |
+| an opening, a TFM/TFG offer, an award, press coverage | `content/positions.yaml`, `student-projects.yaml`, `awards.yaml`, `press.yaml`                                          |
+| the words on any page                                 | `content/pages.yaml`                                                                                                    |
+| tabs, footer, affiliations, front-page strip          | `content/site.yaml`                                                                                                     |
 
 Every collection has a `_template/` folder. **Copy the whole folder** and rename
 the copy - it carries an `index.md` with every field explained and a commented
@@ -68,7 +68,7 @@ the file and the field. Read it - it usually says exactly what to do.
 ```sh
 bun install
 bun run dev          # localhost:4321
-bun run build        # also runs every schema; 219 pages
+bun run build        # also runs every schema
 bunx astro check     # types across .astro
 bun run format       # Prettier
 ```

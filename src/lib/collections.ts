@@ -144,7 +144,7 @@ export async function getTeam(): Promise<TeamMember[]> {
  * Group photos of the lab, shown as a carousel at the top of the team page.
  *
  * Anything dropped in content/team/photos/ appears, in file-name order, with
- * captions read from the file names - the same rule as a news post's gallery.
+ * captions from the folder's media.yaml - the same rule as a news post's gallery.
  * An empty folder simply means no carousel.
  */
 export function getTeamPhotos(): Slide[] {
