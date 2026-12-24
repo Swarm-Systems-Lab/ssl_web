@@ -91,9 +91,8 @@ fleet:
     intro: >-
       The machines the lab works with, and what each one is for. Nothing here
       runs on motion capture: indoors the robots localize off each other with
-      aerosense - anchors added only when a room-fixed frame is wanted - and run
-      perception onboard. Outdoors the same stack gains GPS where there is any,
-      and camera SLAM.
+      Aerosense and run perception onboard. Anchors are added only when a room-fixed 
+      frame is wanted. Outdoors the same stack gains GPS where there is any, and camera SLAM.
   after:
     - note: >-
         * Endurance is measured using LiPo batteries. Different battery
