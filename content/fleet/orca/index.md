@@ -23,7 +23,7 @@ specs:
   - label: Autopilot
     value: "[Palomo](/projects/palomo)"
 
-research: ["iSwarm", "aerosense"] 
+research: ["iswarm", "aerosense"] 
 
 links:
   - label: Design

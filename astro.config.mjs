@@ -14,11 +14,25 @@ const site = process.env.SITE_URL ?? "https://www.swarmsystemslab.eu";
 // a project page such as https://swarm-systems-lab.github.io/ssl_web/.
 const base = process.env.BASE_PATH ?? "/";
 
+/**
+ * Folders renamed after they were published. The old address sends the reader to
+ * the new one, so links in papers, reports and other sites keep working. Never
+ * remove a line; when renaming a published folder, add one.
+ */
+const renamed = {
+  "/research/iSwarm": "/research/iswarm",
+  "/fleet/st_rover": "/fleet/st-rover",
+};
+
 export default defineConfig({
   site,
   base,
   trailingSlash: "ignore",
   build: { format: "directory" },
+  // Astro adds the base path to the old address but not to the new one.
+  redirects: Object.fromEntries(
+    Object.entries(renamed).map(([from, to]) => [from, base.replace(/\/$/, "") + to]),
+  ),
   integrations: [sitemap(), interactive(), pruneUnusedAssets(), checkLinks()],
   // Site-relative links written in Markdown pick up the base path too.
   markdown: { rehypePlugins: [baseLinks(base)] },

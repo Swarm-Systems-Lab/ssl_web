@@ -301,11 +301,10 @@ a picture that happens to move.
 
 ### Where media is declared
 
-`content/media.yaml` is the media _page_: its intro, its page size, the channel
-box. `content/media/media.yaml` is that folder's media - the same per-file
-sheet every folder can have, plus the YouTube videos, which have no file to
-drop in. Nothing about an individual picture or video belongs in the page
-config, and nothing about the page belongs in the folder.
+`content/media/media.yaml` is that folder's media - the same per-file sheet every
+folder can have, plus the YouTube videos, which have no file to drop in. The
+media _page_ is set elsewhere: its page size and channel under `mediaPage:` in
+`site.yaml`, and its words in `pages.yaml`.
 
 `lib/media.ts` builds the gallery from both halves: the files in the folder and
 the videos it declares, in one list sorted newest first. The media page splits

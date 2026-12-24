@@ -21,8 +21,7 @@ Everything on the website is generated from this folder.
 | `awards.yaml`      | awards and grants                   | the awards page*       |
 | `press.yaml`       | newspapers, TV and radio about us   | the news page          |
 | `interactive/`     | explainers and playgrounds          | their paper's page     |
-| `media.yaml`       | settings of the media page          | the media page         |
-| `site.yaml`        | site title, tabs, footer links      | everywhere             |
+| `site.yaml`        | title, tabs, links, media page      | everywhere             |
 | `pages.yaml`       | the words on each page              | every page             |
 
 ## Changing what a page says

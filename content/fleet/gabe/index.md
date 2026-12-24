@@ -3,7 +3,7 @@
 name: "Gabe V0 - Delta Wing"
 role: "In-house delta wing"
 group: fixed-wing
-order: 4
+order: 5
 summary: "The first aircraft that is entirely our own design, printed end to end. It mimics the Sonic delta wings so that a stable fleet can be scaled quickly, and it is meant to be the generation that replaces them."
 count: 1
 

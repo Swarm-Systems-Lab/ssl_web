@@ -3,7 +3,7 @@
 name: "Talon"
 role: "Payload carrier"
 group: fixed-wing
-order: 5
+order: 6
 summary: "Our first go at a printed carrier. It lifts a great deal, and with the right battery and a launcher it should stay up for a very long time. ~80 hours on the printer - but the material costs under 15 euros."
 count: 1
 

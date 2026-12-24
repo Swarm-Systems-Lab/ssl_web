@@ -56,7 +56,8 @@ more:
   - label: Awards
     href: /awards
 
-# Featured on the front page with a description, and in the footer.
+# Where else to find us: on the front page with a description, and in the footer
+# as a plain list. This is the only place these addresses are written.
 community:
   - label: GitHub
     href: https://github.com/Swarm-Systems-Lab
@@ -74,14 +75,13 @@ community:
       robotics, join us on Discord to exchange ideas, discuss research, and share 
       experiences on autonomous swarms.
 
-# Links shown in the footer.
-social:
-  - label: GitHub
-    href: https://github.com/Swarm-Systems-Lab
-  - label: YouTube
-    href: https://www.youtube.com/@SwarmSystemsLab
-  - label: Discord
-    href: https://discord.gg/peMNWpe4YT
+# The media page. The photos and videos it shows are in content/media/, and its
+# words are in pages.yaml.
+mediaPage:
+  # How many photos per page. The rest move to /media/2, /media/3, ...
+  perPage: 24
+  # The channel linked at the top, by its label above.
+  channel: YouTube
 
 # The strip of media on the front page.
 #

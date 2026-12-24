@@ -59,6 +59,6 @@ taken again.
 site - `caption`, `alt`, `focus`, `zoom`. See the
 [content README](../README.md).
 
-The page's own settings - the intro line, how many photos per page, the channel
-box - are in [`../media.yaml`](../media.yaml), one level up. Nothing about an
-individual picture or video belongs there.
+How many photos fit on a page, and which channel is linked at the top, are set
+under `mediaPage:` in [`../site.yaml`](../site.yaml). The page's words are in
+[`../pages.yaml`](../pages.yaml).

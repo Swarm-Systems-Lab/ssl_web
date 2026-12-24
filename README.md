@@ -31,7 +31,8 @@ the site rebuilds and republishes itself within a couple of minutes.
 
 News posts, funded projects, people, robots, lab projects, and papers each get
 their own page. For a paper the address comes from its title, and for the rest
-from the folder name, so do not rename a folder once it is published. Everything
+from the folder name, so do not rename a folder once it is published: the old address needs a redirect, in
+`astro.config.mjs`. Everything
 else appears on a single shared page. **Join us** is a small section of its own: a landing page
 with **Open positions** and **Student projects** under it.
 

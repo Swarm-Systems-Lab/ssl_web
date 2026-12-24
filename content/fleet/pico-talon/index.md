@@ -3,7 +3,7 @@
 name: "pico Talon"
 role: "Mission platform"
 group: fixed-wing
-order: 3
+order: 4
 summary: "The most serious aircraft we fly. It is sized around its payload: an edge-compute node for perception, aerosense for relative-state awareness, and the autopilot running our guidance algorithms. We are working towards a full mission demonstration with more than five of them."
 count: 1
 

@@ -26,7 +26,7 @@ const CONTENT = join(ROOT, "content");
 
 /** What the site reads from the top of content/. Anything else is ignored by it. */
 const TOP_LEVEL = new Set([
-  ...["README.md", "awards.yaml", "media.yaml", "pages.yaml", "positions.yaml"],
+  ...["README.md", "awards.yaml", "pages.yaml", "positions.yaml"],
   ...["press.yaml", "publications.yaml", "site.yaml", "student-projects.yaml"],
   ...["covers", "fleet", "images", "interactive", "logos", "media", "news"],
   ...["pages", "projects", "research", "team"],
@@ -43,8 +43,6 @@ const COLLECTIONS = [
   { folder: "team/alumni", template: "team/_template" },
 ];
 
-/** Older than the naming rule, and kept: renaming one breaks its address. */
-const NAMED_BEFORE_THE_RULE = new Set(["research/iSwarm", "fleet/st_rover"]);
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /** The formats the site picks up. See src/lib/images.ts. */
@@ -154,7 +152,7 @@ for (const { folder, template } of COLLECTIONS) {
       problem(id, `has no index.md, so it is not on the site. Copy one from content/${template}/`);
       continue;
     }
-    if (!NAME.test(name) && !NAMED_BEFORE_THE_RULE.has(id)) {
+    if (!NAME.test(name)) {
       problem(id, "the name becomes the address: use only lowercase letters, digits and dashes");
     }
 
@@ -212,6 +210,21 @@ for (const { folder, path, data } of entries) {
 }
 const awards = yaml("awards.yaml", readFileSync(at("awards.yaml"), "utf8"));
 for (const award of awards.items ?? []) checkMembers("awards.yaml", award.members);
+
+// -- robots --------------------------------------------------------------------
+
+const places = new Map();
+for (const { folder, name, path, data } of entries) {
+  if (folder !== "fleet" || data.order === undefined) continue;
+  const place = `${data.group} ${data.order}`;
+  if (places.has(place)) {
+    problem(
+      path,
+      `"order: ${data.order}" is taken by ${places.get(place)} in the same block. Give each robot its own number, so the page follows it and not the alphabet`,
+    );
+  }
+  places.set(place, name);
+}
 
 // -- papers --------------------------------------------------------------------
 

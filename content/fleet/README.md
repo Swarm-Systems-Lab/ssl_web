@@ -28,7 +28,8 @@ machine.
 
 ## Which fields you need
 
-Everyone needs `name`, `role`, `group`, `order`, and `summary`.
+Everyone needs `name`, `role`, `group`, `order`, and `summary`. Two robots in the
+same block cannot share an `order`.
 
 `group` decides the block it appears in, and is the one field with a fixed set
 of values:

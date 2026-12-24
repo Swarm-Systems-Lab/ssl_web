@@ -26,7 +26,7 @@ else is resized, so hand over the largest version you have.
 
 ## Using one
 
-For an outside link, in `../site.yaml` under `community:` or `social:`, the logo is found
+For an outside link, in `../site.yaml` under `community:`, the logo is found
 from the label - no extra line needed. Add `logo:` only when the file is named
 differently.
 

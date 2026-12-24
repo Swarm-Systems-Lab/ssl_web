@@ -15,7 +15,7 @@ specs:
   - label: Autopilot
     value: "[Palomo](/projects/palomo)"
 
-research: ["iSwarm"] 
+research: ["iswarm"] 
 
 ---
 

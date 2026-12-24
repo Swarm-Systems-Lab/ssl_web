@@ -3,10 +3,10 @@
 name: "Zumo"
 role: "Indoor ground testbed"
 group: rover
-order: 0
+order: 1
 summary: "The ground half of the indoor fleet: eight small rovers carrying a 2D lidar, running the same coordination and formation work as the Crazyflies. Driven and flown together, the two make for the experiments we care most about."
 count: 8
-research: ["iSwarm", "aerosense"]
+research: ["iswarm", "aerosense"]
 
 specs:
   - label: Firmware

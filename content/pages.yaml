@@ -178,6 +178,10 @@ media:
     # "Media - page 2" on the second and later pages.
     page: page
     videos: Videos
+    # The box at the top that links to our channel.
+    channel: "@SwarmSystemsLab"
+    channelIntro: >-
+      Every video we publish, including the long cuts that do not fit on this page.
     # Names the pager for screen readers.
     pager: Media pages
 

@@ -18,7 +18,7 @@
 name: "Name we call it"
 role: "What it is to the lab"   # e.g. "Fixed-wing testbed", shown above the name
 group: fixed-wing               # fixed-wing, rotorcraft, rover, ground, retired
-order: 10                       # lower numbers appear first inside the block
+order: 10                       # lower numbers appear first inside the block; each its own
 summary: "One or two sentences: what we use it for, and why this one."
 
 # Optional ------------------------------------------------------------------

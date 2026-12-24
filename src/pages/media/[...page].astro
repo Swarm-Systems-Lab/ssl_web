@@ -8,19 +8,18 @@ import Picture from "@/components/Picture.astro";
 import VideoGrid from "@/components/VideoGrid.astro";
 import Logo from "@/components/Logo.astro";
 import { gallery, videos, type MediaItem } from "@/lib/media";
-import { mediaConfig, pageText, label } from "@/lib/data";
+import { site, mediaChannel as channel, pageText, label } from "@/lib/data";
 import { fullSize } from "@/lib/full-size";
 import { url } from "@/lib/url";
 
 export const getStaticPaths = (({ paginate }) =>
   paginate(
     gallery.filter((item) => item.kind === "image"),
-    { pageSize: mediaConfig.perPage },
+    { pageSize: site.mediaPage.perPage },
   )) satisfies GetStaticPaths;
 
 const { page } = Astro.props as { page: Paginated<MediaItem> };
 const text = pageText("media");
-const { channel } = mediaConfig;
 
 // Full size means a large WebP rather than the file as uploaded, so a 7 MB
 // photo straight from a camera never has to travel down the wire. Video comes
@@ -68,10 +67,10 @@ const items = await Promise.all(
                 YouTube channel
               </div>
               <div class="mt-2 font-display text-2xl font-bold tracking-tight transition-colors group-hover:text-accent">
-                {channel.label}
+                {label(text, "channel", "media")}
               </div>
               <p class="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
-                {channel.description}
+                {label(text, "channelIntro", "media")}
               </p>
             </div>
           </div>

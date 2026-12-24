@@ -32,6 +32,8 @@ what no check can catch. Read further when the task needs it:
 5. **Run `bun run build`.** It checks the organisation, every field, and every
    internal link. Fix the cause of an error, in the content. Never loosen a
    check, rename a published folder, or delete someone's entry to get past one.
+   A rename that was asked for needs a line in `renamed` in `astro.config.mjs`,
+   so the old address keeps working.
    If `bun` is not installed, say so and offer to install it: without a build,
    the work is not done.
 6. **Look at the result.** Find the new text in `dist/`, or take a screenshot. A
@@ -130,14 +132,7 @@ works, correct the document that describes it in the same commit.
 
 ### Known rough edges
 
-- The YouTube channel address is written three times: once in
-  `content/media.yaml` and twice in `site.yaml` (`community` and `social`).
-- `content/media.yaml` holds the settings of the media page.
-  `content/media/media.yaml` holds its captions and videos. Same name, unrelated
-  jobs.
 - `content/research/` holds _funded_ projects, and `content/projects/` holds
   software, hardware and tutorials. A robot names the first kind in `research:`.
-- `content/research/iSwarm/` and `content/fleet/st_rover/` break the naming rule.
-  They stay: renaming them breaks their addresses.
 - `site.yaml` also holds sentences to translate (the description, the community
   blurbs, `fromTheField.heading`), so a translation is more than `pages.yaml`.

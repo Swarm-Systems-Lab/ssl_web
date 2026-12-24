@@ -203,7 +203,11 @@ const siteSchema = z.strictObject({
   nav: z.array(navItem),
   /** Footer-only links: pages kept, but not worth a tab of their own. */
   more: z.array(link).default([]),
-  /** Featured on the front page as well as in the footer. */
+  /**
+   * Where else to find us. The one place these addresses are written: the front
+   * page shows them with their description, the footer as a plain list, and the
+   * media page links to the one it names.
+   */
   community: z
     .array(
       z.strictObject({
@@ -214,7 +218,15 @@ const siteSchema = z.strictObject({
       }),
     )
     .default([]),
-  social: z.array(link),
+  /** The settings of the media page. What it shows is content/media/. */
+  mediaPage: z
+    .strictObject({
+      /** Photos per page. The rest move to /media/2, /media/3, ... */
+      perPage: z.number().int().positive().default(24),
+      /** The channel at the top, by its `label` under `community`. */
+      channel: z.string().optional(),
+    })
+    .default({}),
   /** The university, institutes, and funders shown at the foot of the home page. */
   affiliations: z
     .array(
@@ -235,6 +247,20 @@ const siteSchema = z.strictObject({
 });
 
 export const site = load("site.yaml", siteSchema);
+
+/** The video channel at the top of the media page, taken from `community`. */
+export const mediaChannel = (() => {
+  const wanted = site.mediaPage.channel;
+  if (!wanted) return undefined;
+  const found = site.community.find((item) => item.label === wanted);
+  if (!found) {
+    throw new Error(
+      `content/site.yaml: mediaPage.channel is "${wanted}", which is no label under "community:".\n` +
+        `Available: ${site.community.map((item) => item.label).join(", ")}\n`,
+    );
+  }
+  return found;
+})();
 
 // -- publications.yaml -------------------------------------------------------
 
@@ -504,18 +530,5 @@ export const studentProjects = load(
         imageAlt: z.string().optional(),
       }),
     ),
-  }),
-);
-
-// -- media.yaml --------------------------------------------------------------
-
-export const mediaConfig = load(
-  "media.yaml",
-  z.strictObject({
-    perPage: z.number().default(24),
-    /** The YouTube channel, linked from the top of the media page. */
-    channel: z
-      .strictObject({ href: z.string(), label: z.string(), description: z.string() })
-      .optional(),
   }),
 );

@@ -89,19 +89,11 @@ const sheet = z.object({ videos: z.array(video).default([]) }).catchall(settings
 
 // Every folder under content/ may hold one. Read as text and parsed here, the
 // same way the top-level YAML files are, so the messages match.
-//
-// `**` also matches nothing, so the glob picks up content/media.yaml - the
-// media *page's* settings, an entirely different file that happens to share
-// the name. Only sheets inside a folder count.
-const sheets = Object.fromEntries(
-  Object.entries(
-    import.meta.glob<string>("/content/**/media.yaml", {
-      eager: true,
-      query: "?raw",
-      import: "default",
-    }),
-  ).filter(([path]) => path !== "/content/media.yaml"),
-);
+const sheets = import.meta.glob<string>("/content/**/media.yaml", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
 
 const pictures = [...photoEntries, ...assetEntries] as [string, Media][];
 const known = new Set(pictures.map(([path]) => path));
