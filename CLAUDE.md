@@ -1,151 +1,143 @@
 # Swarm Systems Lab website
 
-Astro, static output, Tailwind v4, Bun. Built to files and served by GitHub
-Pages at <https://www.swarmsystemslab.eu>. There is no server and no database:
-everything on the site comes from `content/`.
+Astro, static output, Tailwind v4, Bun. Every push to `master` publishes to
+<https://www.swarmsystemslab.eu> within minutes, with no review in between.
+Several people maintain this repository, each often through Claude, so what
+keeps it in order is that everyone follows the same few rules.
 
-Two audiences read this file. The first half is for anyone adding content - ask
-for what you want in plain words and Claude does the rest. The second is for
-anyone changing how the site works.
+Where everything goes is in the README, loaded here:
 
----
+@README.md
 
-## For adding content
+This file is only what the README does not say: how to work, what to ask, and
+what no check can catch. Read further when the task needs it:
 
-You do not need to know the file layout. Say what you want:
+| Before                                             | Read                                                               |
+| -------------------------------------------------- | ------------------------------------------------------------------ |
+| adding or changing an entry                        | the `README.md` and `_template/index.md` of its folder             |
+| pictures, captions, crops, video, links, summaries | [content/README.md](content/README.md)                             |
+| a paper's explainer or playground                  | [content/interactive/README.md](content/interactive/README.md)     |
+| changing anything outside `content/`               | [docs/developing.md](docs/developing.md), the sections it bears on |
 
-> "Add a news post: we presented two papers at ICRA in Vienna, here are the photos"
-> "Add Ana as a new PhD student, her photo is in ~/Downloads/ana.jpg"
-> "We have a new fixed-wing called Halcón, 1.2 m wingspan, 30 min endurance"
-> "Add our IROS 2026 paper" · "Reword the intro on the fleet page"
+## Every task, in this order
 
-Claude should: put the files in the right folder, fill in the frontmatter, write
-the captions into the folder's `media.yaml`, run `bun run build`, and say what
-it changed. **Always run the build before reporting done** - the schemas catch
-mistakes there and nowhere else.
+1. **Start from the latest.** `git status`, then `git pull --ff-only`. If there
+   are changes you did not make, leave them alone and say so.
+2. **Look before adding.** Search `content/` for the paper, person or event. It
+   may be there already, or be an entry to update rather than a new one. Open
+   the most recent entry of the same kind and match its shape and length.
+3. **Ask for what is missing**, all at once, before writing. See below.
+4. **Make the change in `content/` only.** A request for content never needs an
+   edit in `src/` or `tools/`. If it seems to, stop and say why.
+5. **Run `bun run build`.** It checks the organisation, every field, and every
+   internal link. Fix the cause of an error, in the content. Never loosen a
+   check, rename a published folder, or delete someone's entry to get past one.
+   If `bun` is not installed, say so and offer to install it: without a build,
+   the work is not done.
+6. **Look at the result.** Find the new text in `dist/`, or take a screenshot. A
+   passing build does not mean the page reads well.
+7. **Report** the files changed, the address of the page, and anything you
+   assumed.
+8. **Commit and push only when asked**, since pushing publishes. Commit only the
+   files of this task, with a message like the ones in `git log`:
+   `content: news post on the visit to Zaragoza`.
 
-### Where each thing lives
+## Never invent, always ask
 
-| Adding                                                | Goes in                                                                                                                 |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| a news post                                           | copy `content/news/_template/`                                                                                          |
-| a project                                             | copy `content/research/_template/`                                                                                      |
-| a person                                              | copy `content/team/_template/` into `members/`, `visitors/` or `alumni/`                                                |
-| a robot                                               | copy `content/fleet/_template/`                                                                                         |
-| a project - software, a tutorial, hardware            | copy `content/projects/_template/`                                                                                      |
-| a photo or clip                                       | drop in `content/media/`, add a caption to `content/media/media.yaml`                                                   |
-| a paper                                               | top of `content/publications.yaml`                                                                                      |
-| a paper's explainer or playground (HTML)              | `content/interactive/<folder>/` + `explainer:`/`playground:` in publications.yaml; read `content/interactive/README.md` |
-| an opening, a TFM/TFG offer, an award, press coverage | `content/positions.yaml`, `student-projects.yaml`, `awards.yaml`, `press.yaml`                                          |
-| the words on any page                                 | `content/pages.yaml`                                                                                                    |
-| tabs, footer, affiliations, front-page strip          | `content/site.yaml`                                                                                                     |
+- **Facts.** Names, dates, authors, venues, DOIs, grant numbers, specifications,
+  who is in a photo. Take them from the person or from the source itself. Leave
+  an optional field out rather than guess it.
+- **Which project a paper belongs to.** Two projects fund the lab now: iSwarm
+  and Aerosense. Recent papers have all been iSwarm. If it is not clear, ask.
+- **Whether something may be public yet.** Before writing anything new about how
+  positioning, localization, UWB or Aerosense works, or about unpublished
+  results, demos or partners, ask whether it is cleared for publication. What
+  the site already says may be repeated, not extended. This repository is
+  public: a commit is a publication, even with `draft: true`, on a branch, or
+  removed later.
 
-Every collection has a `_template/` folder. **Copy the whole folder** and rename
-the copy - it carries an `index.md` with every field explained and a commented
-`media.yaml`. A name starting with `_` is never published.
+## Tasks with more than one step
 
-### Two rules that are easy to get wrong
+**A new paper**
 
-**Pictures are found, not listed.** Drop them in the entry's folder. The first
-one leads the page, the rest become a carousel. `01-`, `02-` prefixes set the
-order.
+1. Add it at the top of its list in `content/publications.yaml`, with the next
+   free reference: `U` in review, `J` journal, `C` conference, `T` tech note.
+2. Add that reference to `works:` in `content/research/<project>/index.md`, in
+   the same order as the others there. Only if no project paid for it, write
+   `project: none` on the paper instead.
+3. Run `bun run publications:enrich -- --dry-run`. It searches for every paper
+   with a gap, not only the new one. Add by hand the `doi:` and `pdf:` of the
+   new paper, after checking that the title and authors are the same.
+4. Offer a news post, with the reference in its `works:`.
 
-**Captions only ever come from a `media.yaml`** next to the picture, never from
-the file name - a caption read off a file name could not be translated. Media
-files are named for their date alone (`2026-04-17.jpg`, and `-1`/`-2` for two on
-the same day); everything on the media page needs a caption in
-`content/media/media.yaml` or the build stops.
+**A preprint is accepted.** Move its entry to `journal:` or `conference:` and
+give it the next reference there; do not add a second one. Update the venue,
+year and DOI, keep the title so that its address survives, and replace the old
+reference everywhere: `grep -rn '"U3"' content`.
 
-### When something is wrong
+**A news post.** Two or three short paragraphs in the lab's voice, "we". The
+folder and `date:` carry the same day, the day it happened. Name papers by
+`works:` and link people and projects by their address on the site.
 
-The build refuses rather than publishing something broken, and the message names
-the file and the field. Read it - it usually says exactly what to do.
+**Someone leaves.** Move the folder with `git mv` from `members/` to `alumni/`,
+drop `group:`, add a `note:`. The address stays the same.
 
----
+**An explainer or playground.** The HTML is generated in the paper's own
+repository and copied here. Never edit it here: the next copy would undo it.
+Say what to change at the source.
 
-## For working on the site
+## How it is written
+
+- Plain, short sentences. No marketing words, and no claim the source does not
+  make.
+- British or American spelling, whichever the file already uses. Prose uses `-`,
+  not em dashes.
+- Captions come only from a `media.yaml`, never from a file name. Say what the
+  picture shows, and name people only when told who they are.
+- The words on a page are in `content/pages.yaml`; none are in `src/`.
+
+## Working on the code
+
+Code goes on a branch and through a pull request, where
+`.github/workflows/check.yml` runs the build and the type check. Then another
+maintainer looks at it.
 
 ```sh
-bun install
-bun run dev          # localhost:4321
-bun run build        # also runs every schema
-bunx astro check     # types across .astro
-bun run format       # Prettier
+bun run check:content   # how content/ is organised, in under a second
+bun run build           # that, then every schema, then every internal link
+bun run check           # types across .astro files
+bun run format          # Prettier
 ```
 
-`bun run build` is the real test. `astro check` does not read `content/`.
+Four ideas hold the codebase together. Keep them:
 
-### Layout
+- **Content is files, code is code.** A page is `<Page name="fleet">` around its
+  own content, and its words come from that block of `pages.yaml`. A second
+  language is then a copy of a content file.
+- **Blocks, not fields per page.** `before:` and `after:` take `heading`, `note`
+  and `prose` on every page, and `labels:` is a free-form map. Adding a page or
+  a footnote never edits a schema.
+- **Failures are loud and specific.** Prefer an error that names the file and
+  the fix over a silent fallback. A blank strip on a page is what nobody
+  notices.
+- **Media is one thing.** Pictures, our clips and YouTube videos are the same
+  kind of item, framed by the same `media.yaml` and drawn by `Picture.astro`.
 
-```
-content/            everything an editor touches
-  pages.yaml        the words on every page, one block per page
-  site.yaml         title, tabs, footer, affiliations, front-page strip
-  *.yaml            the shared-page data: publications, awards, positions, press
-  news|research|team|fleet/   one folder per entry, index.md + its pictures
-  media/            the gallery; media.yaml gives every file its caption
-  images/           pictures for the .yaml pages (not the gallery)
-  covers|logos/     page covers, and marks for links and funders
-src/
-  content.config.ts  collections + schemas for the Markdown
-  layouts/Page.astro shell every page shares: document, header, blocks
-  lib/data.ts        loads and validates every YAML
-  lib/collections.ts sorting, grouping, the team and fleet rules
-  lib/display.ts     the per-folder media.yaml sheets
-  components/        see docs/developing.md
-docs/developing.md   the long version of all of this
-```
-
-### The four ideas the codebase is built on
-
-**Content is files, code is code.** No page holds any of the site's words. A
-page is `<Page name="fleet">` around its own content; everything the reader sees
-around it comes from that name's block in `pages.yaml`. This is also what makes
-a second language a copy of a content file rather than a pass over a dozen
-components.
-
-**Blocks, not fields per page.** `before:` and `after:` in `pages.yaml` take
-`heading`, `note` and `prose`, and every kind works on every page. `labels:` is
-a free-form map for single words a page needs. So adding a page, or a footnote
-to an existing one, never edits a schema.
-
-**Failures are loud and specific.** A missing label, a caption that is not
-there, a picture named in a sheet but not in the folder, a paper referenced by a
-tag that does not exist - all stop the build naming the file and the field. When
-adding a feature, prefer an error that says what to fix over a silent fallback:
-a blank strip on a page is the thing nobody notices.
-
-**Media is one thing.** Pictures, our own clips and YouTube videos are the same
-kind of item, framed by the same per-folder `media.yaml` (`focus`, `zoom`,
-`caption`, `alt`). `Picture.astro` renders all three.
-
-### Conventions
-
-- Folder names are lowercase with dashes, and become the URL.
-- Prose in comments and content uses `-`, not em dashes.
-- Dates are `YYYY-MM-DD`.
-- Drafts: `draft: true` hides an entry from the build but shows it in `dev`.
-- A leading `_` keeps a file or folder off the site. It is enforced twice - in the glob and again in `visible()` - because the dev server re-adds a changed file without re-applying the glob's ignore rules.
-- Deploy is automatic on push to `master`.
-
-### Before saying a change is done
-
-Run `bun run build`, and check the thing you changed actually rendered - grep
-`dist/` for the text, or screenshot the page. The build passing only means the
-schemas were satisfied.
+When you add a field, add it to the schema, to the collection's
+`_template/index.md`, and to its README. When you find a mistake the build let
+through, add it to `tools/check-content.mjs`. When you change how something
+works, correct the document that describes it in the same commit.
 
 ### Known rough edges
 
-- The YouTube channel URL is written three times: `content/media.yaml`, and
-  twice in `site.yaml` (`community` and `social`).
-- `content/media.yaml` (media-page settings) and the ~45 per-folder
-  `media.yaml` sheets share a name for two unrelated jobs; `lib/display.ts` has
-  to special-case the top-level one.
-- `content/fleet/st_rover/` is the one folder using an underscore, so its URL
-  reads `/fleet/st_rover`.
-- `content/research/` holds _funded_ projects and `content/projects/` holds the software-and-tutorials bookshelf. Two things called projects; the fleet's field pointing at the first is named `research:` to keep them apart.
-- Fleet `order:` values collide - `orca`/`pico-talon` both 3, `zumo`/`st_rover`
-  both 0 - so those pairs order by name rather than by intent.
-- `site.yaml` still holds translatable prose (the site description, the
-  community blurbs, `fromTheField.heading`). A translation is `pages.yaml` plus
-  `site.yaml` plus the Markdown, not `pages.yaml` alone.
+- The YouTube channel address is written three times: once in
+  `content/media.yaml` and twice in `site.yaml` (`community` and `social`).
+- `content/media.yaml` holds the settings of the media page.
+  `content/media/media.yaml` holds its captions and videos. Same name, unrelated
+  jobs.
+- `content/research/` holds _funded_ projects, and `content/projects/` holds
+  software, hardware and tutorials. A robot names the first kind in `research:`.
+- `content/research/iSwarm/` and `content/fleet/st_rover/` break the naming rule.
+  They stay: renaming them breaks their addresses.
+- `site.yaml` also holds sentences to translate (the description, the community
+  blurbs, `fromTheField.heading`), so a translation is more than `pages.yaml`.

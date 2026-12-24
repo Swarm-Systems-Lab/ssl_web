@@ -681,7 +681,28 @@ trusted.
 ## Checks
 
 ```sh
-bun run build      # also runs every content schema
-bunx astro check   # TypeScript across .astro files
-bun run format     # Prettier
+bun run check:content   # how content/ is organised, in under a second
+bun run build           # that, then every schema, then every internal link
+bun run check           # TypeScript across .astro files
+bun run format          # Prettier
 ```
+
+Three layers, each for what the one before cannot see:
+
+- **The schemas** check one entry: a field that is missing, of the wrong type, or
+  unknown. They are all strict. `z.object` alone drops an unknown field without
+  a word, so a typo used to publish the page with that part missing.
+- **`tools/check-content.mjs`** checks how entries fit together, before the
+  build: names, folders, templates left unfilled, duplicates, papers without a
+  project, interactive pages nobody links to, files that are too big or in a
+  format the site ignores. It reports every problem at once.
+- **`tools/check-links.mjs`** reads the finished HTML and stops on an internal
+  link that leads nowhere, whether it was written in a post or worked out by a
+  component.
+
+`.github/workflows/check.yml` runs the same build on every pull request, without
+publishing it. `deploy.yml` runs it again on `master`, so a problem there stops
+the deploy and leaves the live site as it was.
+
+When something wrong gets through, add a rule rather than a warning in a
+document. When a rule is wrong, change it there and say why.

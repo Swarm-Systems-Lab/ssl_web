@@ -28,17 +28,21 @@ const posts = (base: string) =>
  * Both produce the same address, /news/2026-09-04-a-post.
  * Files whose name starts with "_" are templates and are never published.
  * Anything that lives on a shared page (publications, positions, awards,
- * projects, media) is YAML instead - see src/lib/data.ts.
+ * student projects, media) is YAML instead - see src/lib/data.ts.
+ *
+ * Every schema is strict: a field it does not know stops the build. A plain
+ * `z.object` drops one without a word, and a post written with `work:` for
+ * `works:` was published with its papers missing.
  */
 
-const link = z.object({ label: z.string(), href: z.string() });
+const link = z.strictObject({ label: z.string(), href: z.string() });
 
 /**
  * A funder or a partner behind a project: the ERC and its scheme, a ministry,
  * or the company we are working with. Only `name` is required, so an entry can
  * be as short as "Airbus" or carry the whole grant reference.
  */
-const backer = z.object({
+const backer = z.strictObject({
   /** The organisation, e.g. "European Research Council". */
   name: z.string(),
   /** Its scheme, e.g. "Starting Grant" or "Proof of Concept". */
@@ -53,7 +57,7 @@ const backer = z.object({
 const news = defineCollection({
   loader: posts("./content/news"),
   schema: ({ image }) =>
-    z.object({
+    z.strictObject({
       title: z.string(),
       date: z.date(),
       /** Optional: taken from the opening of the post when left out. */
@@ -61,7 +65,9 @@ const news = defineCollection({
       image: image().optional(),
       imageAlt: z.string().optional(),
       /** Extra pictures. Two or more render as a carousel under the post. */
-      gallery: z.array(z.object({ src: image(), caption: z.string().optional() })).default([]),
+      gallery: z
+        .array(z.strictObject({ src: image(), caption: z.string().optional() }))
+        .default([]),
       /**
        * Papers the post is about, by their reference in publications.yaml:
        * ["C42", "C41"]. Each is shown in full underneath, so a post never has
@@ -81,7 +87,7 @@ const news = defineCollection({
 const research = defineCollection({
   loader: posts("./content/research"),
   schema: ({ image }) =>
-    z.object({
+    z.strictObject({
       title: z.string(),
       summary: z.string(),
       order: z.number().default(100),
@@ -112,7 +118,9 @@ const research = defineCollection({
       image: image().optional(),
       imageAlt: z.string().optional(),
       /** Extra pictures. Two or more render as a carousel under the post. */
-      gallery: z.array(z.object({ src: image(), caption: z.string().optional() })).default([]),
+      gallery: z
+        .array(z.strictObject({ src: image(), caption: z.string().optional() }))
+        .default([]),
       tags: z.array(z.string()).default([]),
       draft: z.boolean().default(false),
     }),
@@ -121,7 +129,7 @@ const research = defineCollection({
 const team = defineCollection({
   loader: posts("./content/team"),
   schema: ({ image }) =>
-    z.object({
+    z.strictObject({
       name: z.string(),
       role: z.string(),
       /**
@@ -153,7 +161,7 @@ const team = defineCollection({
 const fleet = defineCollection({
   loader: posts("./content/fleet"),
   schema: ({ image }) =>
-    z.object({
+    z.strictObject({
       name: z.string(),
       /** What it is to the lab, e.g. "Fixed-wing testbed". */
       role: z.string(),
@@ -167,7 +175,7 @@ const fleet = defineCollection({
        * The few numbers worth showing, in the order written. Free text on both
        * sides, so "Endurance" / "45 min" reads the way it would be said.
        */
-      specs: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      specs: z.array(z.strictObject({ label: z.string(), value: z.string() })).default([]),
       /** Optional: the first picture in the folder is used otherwise. */
       photo: image().optional(),
       /** Retired only: when it flew, or what took its place. */
@@ -199,7 +207,7 @@ const fleet = defineCollection({
 const projects = defineCollection({
   loader: posts("./content/projects"),
   schema: ({ image }) =>
-    z.object({
+    z.strictObject({
       title: z.string(),
       /** What it is in a few words, e.g. "Simulation and analysis stack". */
       role: z.string(),
@@ -215,7 +223,7 @@ const projects = defineCollection({
       /** The repositories it is made of, each with what it does. */
       repos: z
         .array(
-          z.object({
+          z.strictObject({
             name: z.string(),
             href: z.string(),
             role: z.string(),
@@ -242,7 +250,7 @@ const projects = defineCollection({
 
 const pages = defineCollection({
   loader: posts("./content/pages"),
-  schema: z.object({
+  schema: z.strictObject({
     title: z.string(),
     tagline: z.string().optional(),
   }),

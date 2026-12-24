@@ -10,6 +10,8 @@ import { z } from "astro:content";
  * under content/. Each file is parsed and validated at build time, so a typo
  * stops the build with a message naming the file and the field instead of
  * silently publishing a broken page.
+ * The schemas are strict, so a misspelled field is an error too rather than
+ * something quietly left off the page.
  *
  * Text fields may contain inline Markdown - `[label](https://…)`, **bold**,
  * *italics*, `code` - rendered by the <Text> component. Picture fields hold a
@@ -47,11 +49,11 @@ function load<T extends z.ZodTypeAny>(file: string, schema: T): z.infer<T> {
 const block = z.union(
   [
     /** A labelled divider, as over "In the press". */
-    z.object({ heading: z.string() }).strict(),
+    z.strictObject({ heading: z.string() }),
     /** Small print under a rule, as under the fleet listing. */
-    z.object({ note: z.string() }).strict(),
+    z.strictObject({ note: z.string() }),
     /** An ordinary paragraph. */
-    z.object({ prose: z.string() }).strict(),
+    z.strictObject({ prose: z.string() }),
   ],
   // Without this, a mistyped kind reports only "Invalid input", which says
   // nothing about what was allowed instead.
@@ -73,7 +75,7 @@ export type Block = z.infer<typeof block>;
 const pageSchema = z
   .object({
     /** The browser tab and the search-result summary. */
-    seo: z.object({ title: z.string().optional(), description: z.string() }).optional(),
+    seo: z.strictObject({ title: z.string().optional(), description: z.string() }).optional(),
     /**
      * The block at the top of the page. `title` is here rather than in the page
      * because it is words, and words get translated - the split into a plain
@@ -95,7 +97,7 @@ const pageSchema = z
     labels: z.record(z.string(), z.string()).default({}),
     /** join-us: the two cards. The only structured copy tied to one page. */
     cards: z
-      .array(z.object({ eyebrow: z.string(), title: z.string(), body: z.string() }))
+      .array(z.strictObject({ eyebrow: z.string(), title: z.string(), body: z.string() }))
       .optional(),
   })
   .strict();
@@ -141,7 +143,7 @@ function labelOf(text: PageText, name: string, where: string): string {
   return found;
 }
 
-const link = z.object({
+const link = z.strictObject({
   label: z.string(),
   href: z.string(),
   /** File name in content/logos/, when it differs from the label. */
@@ -153,14 +155,14 @@ const picturePath = z.string();
 
 // -- site.yaml ---------------------------------------------------------------
 
-const navItem = z.object({
+const navItem = z.strictObject({
   label: z.string(),
   href: z.string(),
   /** Renders as a drop-down under the tab. */
-  children: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+  children: z.array(z.strictObject({ label: z.string(), href: z.string() })).default([]),
 });
 
-const siteSchema = z.object({
+const siteSchema = z.strictObject({
   title: z.string(),
   shortTitle: z.string(),
   /** Appended to the site name in the browser tab on the front page. */
@@ -204,7 +206,7 @@ const siteSchema = z.object({
   /** Featured on the front page as well as in the footer. */
   community: z
     .array(
-      z.object({
+      z.strictObject({
         label: z.string(),
         href: z.string(),
         description: z.string(),
@@ -216,7 +218,7 @@ const siteSchema = z.object({
   /** The university, institutes, and funders shown at the foot of the home page. */
   affiliations: z
     .array(
-      z.object({
+      z.strictObject({
         label: z.string(),
         href: z.string().optional(),
         /** File name in content/logos/, when it differs from the label. */
@@ -236,7 +238,7 @@ export const site = load("site.yaml", siteSchema);
 
 // -- publications.yaml -------------------------------------------------------
 
-const publication = z.object({
+const publication = z.strictObject({
   ref: z.string(),
   authors: z.string(),
   title: z.string(),
@@ -266,6 +268,12 @@ const publication = z.object({
    */
   explainer: z.string().optional(),
   playground: z.string().optional(),
+  /**
+   * Only ever "none": no funded project paid for this paper. Every other one
+   * is named by its project, under `works:` in content/research/ - and
+   * tools/check-content.mjs stops the build for a recent paper with neither.
+   */
+  project: z.literal("none").optional(),
 });
 
 /**
@@ -291,7 +299,7 @@ export type PublicationKind = (typeof PUBLICATION_KINDS)[number]["key"];
 
 const publicationsFile = load(
   "publications.yaml",
-  z.object({
+  z.strictObject({
     journal: z.array(publication).default([]),
     conference: z.array(publication).default([]),
     preprint: z.array(publication).default([]),
@@ -395,10 +403,10 @@ export const publicationKinds = PUBLICATION_KINDS.filter(({ key }) =>
  */
 export const press = load(
   "press.yaml",
-  z.object({
+  z.strictObject({
     items: z
       .array(
-        z.object({
+        z.strictObject({
           /** When it was published or broadcast, as YYYY-MM-DD. */
           date: z.coerce.date(),
           /** Who published it, e.g. "Ideal", "Canal Sur". */
@@ -424,9 +432,9 @@ press.items.sort((a, b) => b.date.getTime() - a.date.getTime());
 
 export const awards = load(
   "awards.yaml",
-  z.object({
+  z.strictObject({
     items: z.array(
-      z.object({
+      z.strictObject({
         title: z.string(),
         awarder: z.string(),
         year: z.number(),
@@ -457,9 +465,9 @@ export const awards = load(
 
 export const positions = load(
   "positions.yaml",
-  z.object({
+  z.strictObject({
     items: z.array(
-      z.object({
+      z.strictObject({
         title: z.string(),
         type: z.string(),
         deadline: z.string().default("Rolling"),
@@ -485,9 +493,9 @@ export const positions = load(
 /** Master (TFM) and bachelor (TFG) offers. Not the lab's own projects. */
 export const studentProjects = load(
   "student-projects.yaml",
-  z.object({
+  z.strictObject({
     items: z.array(
-      z.object({
+      z.strictObject({
         title: z.string(),
         level: z.string(),
         summary: z.string(),
@@ -503,9 +511,11 @@ export const studentProjects = load(
 
 export const mediaConfig = load(
   "media.yaml",
-  z.object({
+  z.strictObject({
     perPage: z.number().default(24),
     /** The YouTube channel, linked from the top of the media page. */
-    channel: z.object({ href: z.string(), label: z.string(), description: z.string() }).optional(),
+    channel: z
+      .strictObject({ href: z.string(), label: z.string(), description: z.string() })
+      .optional(),
   }),
 );

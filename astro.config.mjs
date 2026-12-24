@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import pruneUnusedAssets from "./tools/prune-assets.mjs";
 import baseLinks from "./tools/base-links.mjs";
 import interactive from "./tools/interactive.mjs";
+import checkLinks from "./tools/check-links.mjs";
 
 // The public URL of the site. Override with SITE_URL when deploying a preview
 // or to a *.github.io/<repo> address instead of the custom domain.
@@ -18,7 +19,7 @@ export default defineConfig({
   base,
   trailingSlash: "ignore",
   build: { format: "directory" },
-  integrations: [sitemap(), interactive(), pruneUnusedAssets()],
+  integrations: [sitemap(), interactive(), pruneUnusedAssets(), checkLinks()],
   // Site-relative links written in Markdown pick up the base path too.
   markdown: { rehypePlugins: [baseLinks(base)] },
   vite: {

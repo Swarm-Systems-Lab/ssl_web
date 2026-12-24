@@ -1,0 +1,33 @@
+name: Check a pull request
+
+# The same build that publishes the site, without publishing it: every schema,
+# tools/check-content.mjs and tools/check-links.mjs. A pull request that passes
+# here will also build once merged.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Make sure ffmpeg is available
+        run: command -v ffmpeg || sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run build
+
+      - run: bun run check

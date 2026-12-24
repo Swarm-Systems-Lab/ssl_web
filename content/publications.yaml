@@ -30,6 +30,7 @@
 #         href: https://...
 #     explainer: interactive/j28/explained.html    # the paper's own pages, if it has them:
 #     playground: interactive/j28/playground.html  # see content/interactive/README.md
+#     project: none                # only if no funded project paid for it
 #     bibtex: |
 #       @article{author2026title,
 #         title = {The title of the paper},
@@ -46,6 +47,12 @@
 #
 # and any missing `doi` and `pdf` are looked up from OpenAlex and arXiv and
 # written into this file. It never changes a line you wrote yourself.
+#
+# A new paper also goes in `works:` of the project that funded it, in
+# content/research/<project>/index.md. The build stops if it is in neither place.
+#
+# When a preprint is accepted, MOVE its entry to the new list and give it the next
+# reference there. Then change the old reference wherever it is used.
 #
 # Every paper also gets its own page at /publications/<title-as-a-slug>.
 # The page groups by year; the buttons at the top filter by list, so do not

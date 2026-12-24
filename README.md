@@ -7,28 +7,32 @@ the site rebuilds and republishes itself within a couple of minutes.
 
 ## Adding content
 
-| I want to add…                    | Do this                                                                                         |
-| --------------------------------- | ----------------------------------------------------------------------------------------------- |
-| a news post                       | copy `_template/` in [`content/news/`](content/news)                                            |
-| a funded project                  | copy `_template/` in [`content/research/`](content/research)                                    |
-| a person                          | copy `_template/` in [`content/team/`](content/team) into `members/`, `visitors/`, or `alumni/` |
-| a robot                           | copy `_template/` in [`content/fleet/`](content/fleet)                                          |
-| a photo, GIF, or clip             | drop the file in [`content/media/`](content/media)                                              |
-| a paper                           | add it at the top of [`content/publications.yaml`](content/publications.yaml)                   |
-| a paper's explainer or playground | see [`content/interactive/README.md`](content/interactive/README.md)                            |
-| an open position                  | add it to [`content/positions.yaml`](content/positions.yaml)                                    |
-| a TFM/TFG project                 | add it to [`content/student-projects.yaml`](content/student-projects.yaml)                      |
-| a cover for a page                | drop it in [`content/covers/`](content/covers), named after the page                            |
-| a logo for a link                 | drop it in [`content/logos/`](content/logos), named after the link                              |
-| an affiliation logo               | list it in `site.yaml`, drop the file in [`content/logos/`](content/logos)                      |
-| an award                          | add it to [`content/awards.yaml`](content/awards.yaml)                                          |
-| press or TV coverage              | add it to [`content/press.yaml`](content/press.yaml)                                            |
-| a crop or caption fix             | add `media.yaml` next to the picture - see [`content/README.md`](content/README.md)             |
-| a YouTube video                   | list it in [`content/media/media.yaml`](content/media/media.yaml)                               |
+| I want to add…                    | Do this                                                                                                                                       |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| a news post                       | copy `_template/` in [`content/news/`](content/news)                                                                                          |
+| a funded project                  | copy `_template/` in [`content/research/`](content/research)                                                                                  |
+| a person                          | copy `_template/` in [`content/team/`](content/team) into `members/`, `visitors/`, or `alumni/`                                               |
+| a robot                           | copy `_template/` in [`content/fleet/`](content/fleet)                                                                                        |
+| software, hardware, or a tutorial | copy `_template/` in [`content/projects/`](content/projects)                                                                                  |
+| the words on a page               | edit its block in [`content/pages.yaml`](content/pages.yaml)                                                                                  |
+| tabs, footer, front-page strip    | edit [`content/site.yaml`](content/site.yaml)                                                                                                 |
+| a photo, GIF, or clip             | drop the file in [`content/media/`](content/media)                                                                                            |
+| a paper                           | add it at the top of its list in [`content/publications.yaml`](content/publications.yaml), then to its project - see [below](#adding-a-paper) |
+| a paper's explainer or playground | see [`content/interactive/README.md`](content/interactive/README.md)                                                                          |
+| an open position                  | add it to [`content/positions.yaml`](content/positions.yaml)                                                                                  |
+| a TFM/TFG project                 | add it to [`content/student-projects.yaml`](content/student-projects.yaml)                                                                    |
+| a cover for a page                | drop it in [`content/covers/`](content/covers), named after the page                                                                          |
+| a logo for a link                 | drop it in [`content/logos/`](content/logos), named after the link                                                                            |
+| an affiliation logo               | list it in `site.yaml`, drop the file in [`content/logos/`](content/logos)                                                                    |
+| an award                          | add it to [`content/awards.yaml`](content/awards.yaml)                                                                                        |
+| press or TV coverage              | add it to [`content/press.yaml`](content/press.yaml)                                                                                          |
+| a crop or caption fix             | add `media.yaml` next to the picture - see [`content/README.md`](content/README.md)                                                           |
+| a YouTube video                   | list it in [`content/media/media.yaml`](content/media/media.yaml)                                                                             |
 
-News posts, research topics, people, and papers each get their own page; for the
-first three the folder name becomes the address. Everything else appears on a
-single shared page. **Join us** is a small section of its own: a landing page
+News posts, funded projects, people, robots, lab projects, and papers each get
+their own page. For a paper the address comes from its title, and for the rest
+from the folder name, so do not rename a folder once it is published. Everything
+else appears on a single shared page. **Join us** is a small section of its own: a landing page
 with **Open positions** and **Student projects** under it.
 
 Anything with its own page gets its own folder, holding the text as `index.md`
@@ -56,20 +60,52 @@ instead. There is a worked example for every kind of picture (gallery, news,
 research, people) in
 [content/README.md](content/README.md#photos-gifs-and-video).
 
-If you get something wrong - a missing field, a malformed date - the build stops
-and the Actions tab tells you which file and which line to fix. Nothing broken
-reaches the live site.
+### Adding a paper
+
+1. Add it at the top of its list in
+   [`content/publications.yaml`](content/publications.yaml), with the next free
+   reference. The top of that file explains the lists and the fields.
+2. Add the reference to `works:` in the project that funded it, under
+   [`content/research/`](content/research). If no project did, write
+   `project: none` on the paper.
+3. [Look up its DOI and PDF](#filling-in-dois-and-pdfs).
+4. If it deserves a news post, name the paper there with `works:`.
+
+When a preprint is accepted, move its entry to the new list instead of adding a
+second one, and update its reference wherever it was used.
+
+### If something is wrong
+
+The build stops, and the message says which file it is and what to do. Look for
+it in the Actions tab, or run the build yourself. It catches a missing or
+misspelled field, a template left unfilled, a date that disagrees with its
+folder, a paper listed twice or with no project, a file the site cannot use, and
+a link to a page that is not there. The live site stays as it was until it is
+fixed.
+
+It cannot tell whether what you wrote is true, or ready to be public. This
+repository is public, so a draft here can be read too.
+
+### With Claude
+
+Open this folder in Claude Code and say what you want in plain words: "Add a
+news post: we presented two papers at ICRA in Vienna, here are the photos", or
+"Ana joins as a new PhD student, her photo is in `~/Downloads/ana.jpg`". The
+rules it follows are in [CLAUDE.md](CLAUDE.md).
 
 ## Running it locally
 
-Requires [Bun](https://bun.sh).
+Requires [Bun](https://bun.sh). With `ffmpeg` installed too, our own clips get a
+still frame; without it the build carries on.
 
 ```sh
 bun install
 bun run dev      # http://localhost:4321
 ```
 
-`bun run build` produces the static site in `dist/`.
+`bun run build` checks everything and produces the static site in `dist/`.
+`bun run check:content` runs only the check on how `content/` is organised, in
+under a second.
 
 ### Filling in DOIs and PDFs
 
