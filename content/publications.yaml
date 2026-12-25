@@ -60,6 +60,13 @@
 
 # Preprints (arXiv)
 preprint:
+  - ref: U7
+    authors: "D. Vela, J. Bautista, J. Hinojosa, HG de Marina"
+    title: "Distributed Guidance for the Coordination of Fixed-Wing Drones on Elliptic Paths"
+    venue: "Conditionally accepted"
+    year: 2026
+    doi: https://doi.org/10.48550/arxiv.2612.40599
+    pdf: https://arxiv.org/pdf/2612.40599
   - ref: U6
     authors: "HG de Marina"
     title: "A Geometric Theory of Inconsistent Measurements in Distributed Formation Control"

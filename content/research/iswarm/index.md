@@ -14,7 +14,7 @@ funding:
 partners:
   - name: Universidad de Granada
     href: https://www.ugr.es
-works: ["U6", "U5", "U4", "U3", "U2", "U1", "J30", "J29", "J28", "J27", "J26", "J25", "J24", "C42", "C41", "C40", "C39", "C38", "C36"]
+works: ["U7", "U6", "U5", "U4", "U3", "U2", "U1", "J30", "J29", "J28", "J27", "J26", "J25", "J24", "C42", "C41", "C40", "C39", "C38", "C36"]
 # members: ["hector-garcia-de-marina", "jesus-bautista-villar", "A collaborator elsewhere"]
 ---
 
