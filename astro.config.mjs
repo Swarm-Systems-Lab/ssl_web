@@ -24,6 +24,14 @@ const renamed = {
   "/fleet/st_rover": "/fleet/st-rover",
 };
 
+/**
+ * Short addresses to cite in papers and proposals, where the address made from
+ * a title is too long. Never remove or change a line once it is in print.
+ */
+const short = {
+  "/ros-teams": "/publications/ros-packages-for-robot-teams-the-frame-they-are-written/explainer",
+};
+
 export default defineConfig({
   site,
   base,
@@ -31,7 +39,10 @@ export default defineConfig({
   build: { format: "directory" },
   // Astro adds the base path to the old address but not to the new one.
   redirects: Object.fromEntries(
-    Object.entries(renamed).map(([from, to]) => [from, base.replace(/\/$/, "") + to]),
+    Object.entries({ ...renamed, ...short }).map(([from, to]) => [
+      from,
+      base.replace(/\/$/, "") + to,
+    ]),
   ),
   integrations: [sitemap(), interactive(), pruneUnusedAssets(), checkLinks()],
   // Site-relative links written in Markdown pick up the base path too.

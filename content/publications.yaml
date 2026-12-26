@@ -668,6 +668,15 @@ conference:
 
 # Tech notes and other write-ups
 technote:
+  - ref: T3
+    authors: "HG de Marina"
+    title: "ROS packages for robot teams: the frame they are written in"
+    venue: "Online study"
+    year: 2026
+    abstract: "A study of the open ROS 1 and ROS 2 packages written for teams of robots. It asks one narrow, checkable question of each: is the code written in a frame that all robots share? Of 1804 open repositories that hold a ROS package for several robots, a script finds such a frame in 1458. Of the 471 that give a paper, 182 were read one by one: 7 packages are written with no such frame, and all of them make the robots flock, follow or locate each other from on-board sensing. Every repository is listed, with a link and with what in its code led to the verdict. The searches and the readings were carried out with the AI model Claude, under the author's direction."
+    image: images/publications/ros-puppets.png
+    imageAlt: "A linocut in black and green: a coordinate frame, drawn as a board with a grid and the axes x, y and z, holds the strings of fifty-four drones in ranks, while seven green aircraft fly free, linked only to each other"
+    explainer: interactive/ros-team-packages/explained.html
   - ref: T2
     authors: "J. Bautista, HG de Marina"
     title: "SO(3) attitude controllers and the alignment of robots with non-constant 3D vector fields"

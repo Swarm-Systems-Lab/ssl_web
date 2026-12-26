@@ -1,0 +1,4 @@
+# Show the whole picture instead of cropping it to the frame.
+01-puppets.png:
+  zoom: 0.99
+  caption: "In black, the 1458 repositories, out of 1804, whose robots hang from a shared frame: each drone stands for 27 of them. In green, one by one, the 7 packages we found that cut the strings: their robots look only at each other."
