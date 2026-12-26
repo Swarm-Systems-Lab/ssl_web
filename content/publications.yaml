@@ -60,6 +60,13 @@
 
 # Preprints (arXiv)
 preprint:
+  - ref: U8
+    authors: "N. Ryzhov Rando, J. Hinojosa, J. Bautista, HG de Marina"
+    title: "Path Following for Formations: Guiding Vector Fields in Relative Coordinates"
+    venue: "arXiv preprint"
+    year: 2026
+    doi: https://doi.org/10.48550/arxiv.2612.40231
+    pdf: https://arxiv.org/pdf/2612.40231
   - ref: U7
     authors: "D. Vela, J. Bautista, J. Hinojosa, HG de Marina"
     title: "Distributed Guidance for the Coordination of Fixed-Wing Drones on Elliptic Paths"
